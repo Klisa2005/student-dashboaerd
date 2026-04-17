@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Dashboard</h1>
+  <p>Welcome back, <strong>{{ session.username }}</strong>.</p>
+  <div class="actions">
+    <a href="{{ url_for('students') }}">Manage Students</a>
+    <a href="{{ url_for('add_student') }}">Add Student</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Summary</h2>
+  <p class="badge">Total Students: {{ student_count }}</p>
+</div>
+{% endblock %}

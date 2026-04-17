@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ action }} Student</h1>
+  <form method="post">
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" value="{{ student.name or '' }}" required>
+
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" value="{{ student.email or '' }}" required>
+
+    <label for="course">Course</label>
+    <input type="text" name="course" id="course" value="{{ student.course or '' }}" required>
+
+    <label for="enrolled_date">Enrollment Date</label>
+    <input type="date" name="enrolled_date" id="enrolled_date" value="{{ student.enrolled_date or '' }}" required>
+
+    <input type="submit" value="{{ action }} Student">
+  </form>
+  <p><a href="{{ url_for('students') }}">Back to student list</a></p>
+</div>
+{% endblock %}
